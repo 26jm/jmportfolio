@@ -235,7 +235,7 @@
 
 			<section id="experience">
 				<header class="section-head"><h2>Experience</h2><p>아이디어를 실체화하고, 결과로 검증한 프로젝트 기록입니다. 활동 시작일 기준 최신순입니다.</p></header>
-				<div class="filters" role="group" aria-label="경험 필터"><button class="filter active" data-filter="all" aria-pressed="true">전체</button><button class="filter" data-filter="ai" aria-pressed="false">AI / AX</button><button class="filter" data-filter="development" aria-pressed="false">개발</button><button class="filter" data-filter="startup" aria-pressed="false">창업 / BM</button><button class="filter" data-filter="leadership" aria-pressed="false">리더십 / 커뮤니케이션</button></div>
+				<div id="experience-filter-root" class="filters" role="group" aria-label="경험 필터"></div>
 				<section class="timeline" aria-label="주요 경력 및 프로젝트">
 					<article class="experience" data-category="ai"><time class="date">2026.08<br>~ 2026.12</time><div class="flip-card" role="button" tabindex="0" aria-label="우리WON 청년 IT 아카데미: 해커톤 및 파이널 프로젝트 상세 보기" aria-pressed="false"><div class="flip-card-inner"><div class="experience-card flip-front"><h3>우리WON 청년 IT 아카데미</h3><p class="context">풀스택 개발자 코스 A반 · 고용노동부 / 우리금융그룹</p><div class="detail-grid"><p class="detail"><b>ROLE & ACTIVITY</b>React 훅·HTML·CSS·JavaScript 기반 단어 게임과 <a href="https://jmportfolio-topaz.vercel.app/" target="_blank" rel="noopener noreferrer">개인 포트폴리오</a> 제작. MySQL 기반 우리카드 데이터 분석 및 온라인 결제 전용 카드 Zip. 기획 제안. Java·Spring Boot 개인 블로그 제작 실습 및 AX 해커톤 참여.</p><p class="detail"><b>OUTCOME & FIT</b><strong>금융 도메인 풀스택 교육 및 프로젝트 수행.</strong> IT·AI 메커니즘을 금융 비즈니스 현장에 접목하는 서비스 기획 역량 확보.</p></div><span class="flip-hint">클릭하여 해커톤 / 파이널 프로젝트 보기 ↻</span></div><div class="experience-card flip-back" aria-hidden="true" inert><h3>우리 원픽 (Woori WON Pick)</h3><p class="context">Service PM · 우리WON 청년 IT 아카데미 · AX 해커톤 최우수상</p><div class="detail-grid">
 						<p class="detail"><b>PROJECT & HYPOTHESIS</b>결제 직전 지갑 속 카드 혜택을 코칭하고 이용 실적을 관리하는 AI 금융 서비스 ‘우리 원픽’ 기획. 계좌 이체 중심의 월 3~5회 이용 패턴을 오프라인 결제마다 찾는 일상 금융 앱으로 전환해 MAU를 높인다는 가설 수립.</p>
@@ -277,24 +277,6 @@
 
 	<footer id="contact"><div class="wrap"><div class="contact"><h2>함께 더 나은 답을<br>만들어 보시겠어요?</h2><address class="contact-links"><a href="mailto:20012jm@g.skku.edu">20012jm@g.skku.edu</a><a href="https://github.com/26jm" target="_blank" rel="noreferrer">github.com/26jm ↗</a></address></div><p class="copyright">LEE JEONGMIN · AX SERVICE PLANNER · 2026</p></div></footer>
 	<script>
-		document.querySelectorAll('.flip-card').forEach((card) => {
-			const toggleCard = () => {
-				const flipped = card.classList.toggle('is-flipped');
-				card.setAttribute('aria-pressed', String(flipped));
-								card.setAttribute('aria-label', flipped ? '해커톤 및 파이널 프로젝트: 아카데미 소개로 돌아가기' : '우리WON 청년 IT 아카데미: 해커톤 및 파이널 프로젝트 상세 보기');
-				card.querySelector('.flip-front').setAttribute('aria-hidden', String(flipped));
-				card.querySelector('.flip-front').inert = flipped;
-				card.querySelector('.flip-back').setAttribute('aria-hidden', String(!flipped));
-				card.querySelector('.flip-back').inert = !flipped;
-			};
-			card.addEventListener('click', toggleCard);
-			card.addEventListener('keydown', (event) => {
-				if (event.key === 'Enter' || event.key === ' ') {
-					event.preventDefault();
-					toggleCard();
-				}
-			});
-		});
 		const filters = document.querySelectorAll('.filter');
 		const experiences = document.querySelectorAll('.experience');
 		const categoryTitles = {
@@ -327,5 +309,6 @@
 			});
 		});
 	</script>
+	<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
